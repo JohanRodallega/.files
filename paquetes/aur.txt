@@ -1,4 +1,6 @@
 bluetuith
 google-chrome
+nbfc-linux
+nbfc-qt
 python-pywal16
 warp-terminal-bin

@@ -1,0 +1,9 @@
+[Unit]
+Description=Respaldo de datos personales con rsync (ver ~/.config/scripts/respaldo.sh)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/scripts/respaldo.sh
+# Prioridad baja de CPU y disco: que no se note mientras se usa el equipo
+Nice=19
+IOSchedulingClass=idle

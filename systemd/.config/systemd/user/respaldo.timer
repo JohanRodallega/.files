@@ -1,0 +1,11 @@
+[Unit]
+Description=Respaldo diario de datos personales
+
+[Timer]
+OnCalendar=daily
+# Si el equipo estaba apagado a la hora prevista, se hace al encender
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target

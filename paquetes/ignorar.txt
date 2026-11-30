@@ -1,0 +1,3 @@
+# Paquetes instalados que actualizar.sh no debe añadir a las listas (uno por línea).
+# hyprpaper: el wallpaper ahora lo pone awww
+hyprpaper

@@ -16,7 +16,7 @@ cd ~/Dotfiles
 ./install.sh
 ```
 
-`install.sh` pregunta antes de instalar los paquetes de `paquetes/pacman.txt` y `paquetes/aur.txt`. Después, para cada paquete, mueve lo que ya exista en `~/.config` a `~/.config-backup/<fecha>-install/` y crea los enlaces con `stow`.
+`install.sh` pregunta antes de instalar los paquetes de `paquetes/pacman.txt` y `paquetes/aur.txt`, y antes de activar los servicios del sistema (docker, bluetooth, ufw, nbfc, nvidia-powerd), añadir tu usuario al grupo `docker` e instalar el perfil de ventiladores de `sistema/nbfc/` (solo en un Acer Nitro AN515-43). Después, para cada paquete, mueve lo que ya exista en `~/.config` a `~/.config-backup/<fecha>-install/` y crea los enlaces con `stow`.
 
 Al final, si no existe `~/.cache/wal/colors.json`, genera la paleta de pywal con el primer wallpaper de `$(xdg-user-dir PICTURES)/wallpapers` (waybar, swaync, rofi, kitty y hyprlock importan esos archivos).
 
@@ -38,6 +38,9 @@ Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 | `fastfetch` | `~/.config/fastfetch` | Info del sistema |
 | `btop` | `~/.config/btop` | Monitor del sistema |
 | `desktop-integration` | archivos sueltos en `~/.config` | Portal de archivos de KDE y flags de Chrome/Brave (KWallet) |
+| `systemd` | archivos sueltos en `~/.config/systemd/user` | `respaldo.service` y `respaldo.timer` (respaldo diario) |
+
+Cuando instales algo nuevo, ejecuta `paquetes/actualizar.sh`: añade a las listas los paquetes instalados a mano que falten (salvo los de `paquetes/ignorar.txt`) y avisa de los que están en la lista pero ya no instalados.
 
 ## Atajos principales
 
@@ -92,3 +95,23 @@ La lista completa está en `hypr/.config/hypr/conf/keybinds.lua` y se ve con `SU
 - *Tearing* activado para juegos en pantalla completa (menos latencia).
 - FreeSync configurado en el monitor externo (solo en pantalla completa), pero con esta APU (AMD Raven) el driver no permite VRR por HDMI: hoy no tiene efecto.
 - Opcional: con Feral GameMode (`gamemode`, `lib32-gamemode`) y `gamemoderun %command%` en las opciones de lanzamiento de Steam, el modo juego podría activarse solo al abrir el juego (no configurado).
+
+## Respaldo
+
+`scripts/respaldo.sh` copia con `rsync` los datos que un `install.sh` no puede recuperar a otro disco, y `respaldo.timer` lo ejecuta a diario (si el equipo estaba apagado, al encenderlo).
+
+- **Qué copia**: Proyectos (incluidos los `.env`, sin `node_modules`, `.next` ni builds), Obsidian Vault, Dotfiles, las carpetas de usuario (Documentos, Imágenes, Música, Vídeos, Escritorio), `~/.config` sin cachés, `~/.ssh`, `~/.gnupg`, KWallet y los archivos de shell y git. Steam no se copia: se vuelve a descargar. Para añadir rutas: `~/.config/respaldo/incluir` (una por línea, relativas a `$HOME`).
+- **Dónde**: la carpeta indicada en `~/.config/respaldo/destino` (archivo local, fuera del repo). Debe contener un archivo vacío `.respaldo-destino`; si no lo encuentra (disco sin montar), se detiene y avisa con una notificación en vez de llenar el disco del sistema.
+- **En el destino**: `actual/` es el espejo; `borrados/<fecha>/` guarda lo que se borró o cambió en cada pasada durante 30 días; `sistema/` guarda las listas de paquetes y servicios y el `fstab`.
+- A mano: `~/.config/scripts/respaldo.sh` (o `--simular` para ver qué copiaría). Registro: `journalctl --user -u respaldo`. Próxima ejecución: `systemctl --user list-timers respaldo.timer`.
+
+Configurar en un equipo nuevo:
+
+```bash
+mkdir -p ~/.config/respaldo
+echo /ruta/al/disco/Respaldo > ~/.config/respaldo/destino
+mkdir -p /ruta/al/disco/Respaldo && touch /ruta/al/disco/Respaldo/.respaldo-destino
+systemctl --user enable --now respaldo.timer
+```
+
+Para restaurar tras reinstalar: clona el repo, ejecuta `install.sh` y copia de vuelta lo que necesites con `rsync -a /ruta/al/disco/Respaldo/actual/<carpeta> ~/`.

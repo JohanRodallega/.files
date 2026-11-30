@@ -22,6 +22,7 @@ El repo se gestiona con **GNU Stow**.
 - **Teclado**: `latam`. Carpetas de usuario en español (`~/Imágenes`); usar `xdg-user-dir`, no rutas fijas.
 - **Integración con KDE**: KWallet guarda las claves de Chrome/Brave (`~/.config/chrome-flags.conf` y `brave-flags.conf` fuerzan `--password-store=kwallet6`; Hyprland arranca `/usr/lib/pam_kwallet_init`). Apps Qt con `QT_QPA_PLATFORMTHEME=kde`. Diálogos de archivos vía portal KDE (`~/.config/xdg-desktop-portal/hyprland-portals.conf`). Polkit: `polkit-kde-agent`.
 - **Shell**: fish (login), zsh en kitty.
+- **Respaldo**: `scripts/respaldo.sh` + `systemd/.config/systemd/user/respaldo.timer` (diario, rsync). Destino en `~/.config/respaldo/destino` (local): la partición ext4 de datos del disco SATA (`/dev/sda3`, también tiene SteamLibrary). Los paquetes nuevos se añaden a las listas con `paquetes/actualizar.sh`. `~/.config/systemd/user` es carpeta real (en `SHARED_DIRS`): si stow la enlazara entera, los `.wants/` de `systemctl --user enable` caerían en el repo.
 
 ## Estructura del repo
 
