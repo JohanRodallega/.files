@@ -1,0 +1,29 @@
+{
+    "label" : "lock",
+    "action" : "hyprlock",
+    "text" : "Lock"
+}
+
+{
+    "label" : "logout",
+    "action" : "hyprctl dispatch 'hl.dsp.exit()'",
+    "text" : "Logout"
+}
+
+{
+    "label" : "suspend",
+    "action" : "systemctl suspend",
+    "text" : "Suspend"
+}
+
+{
+    "label" : "reboot",
+    "action" : "systemctl reboot",
+    "text" : "Reboot"
+}
+
+{
+    "label" : "shutdown",
+    "action" : "systemctl poweroff",
+    "text" : "Shutdown"
+}

@@ -1,0 +1,4 @@
+bluetuith
+google-chrome
+python-pywal16
+warp-terminal-bin

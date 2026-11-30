@@ -1,0 +1,82 @@
+-- Apariencia: gaps, bordes, blur, sombras y animaciones
+-- https://wiki.hypr.land/configuring/core/config-options/
+
+-- Colores de pywal (los genera wal desde ~/.config/wal/templates/colors-hyprland.lua).
+-- pcall: si wal aún no se ha ejecutado (clon nuevo) el archivo no existe y se usan los de respaldo.
+local ok, wal = pcall(dofile, os.getenv("HOME") .. "/.cache/wal/colors-hyprland.lua")
+if not ok or type(wal) ~= "table" then
+	wal = {}
+end
+
+hl.config({
+	general = {
+		gaps_in = 5,
+		gaps_out = 10,
+		border_size = 3,
+
+		col = {
+			active_border = wal.color4 or "rgba(33ccffee)",
+			inactive_border = wal.color0 or "rgba(595959aa)",
+		},
+
+		resize_on_border = true,
+		allow_tearing = false,
+		layout = "dwindle",
+	},
+
+	decoration = {
+		rounding = 14,
+		rounding_power = 2,
+
+		active_opacity = 1.0,
+		inactive_opacity = 1.0,
+
+		shadow = {
+			enabled = true,
+			range = 50,
+			render_power = 3,
+			color = "rgba(00000055)",
+		},
+
+		blur = {
+			enabled = true,
+			size = 8,
+			passes = 2,
+			vibrancy = 0.1696,
+		},
+	},
+
+	animations = {
+		enabled = true,
+	},
+
+	dwindle = {
+		preserve_split = true,
+	},
+
+	master = {
+		new_status = "master",
+	},
+
+	scrolling = {
+		fullscreen_on_one_column = true,
+	},
+
+	misc = {
+		force_default_wallpaper = -1,
+		disable_hyprland_logo = false,
+	},
+
+	layers = {
+		allow_new_top_layers_over_existing_fullscreen = true,
+	},
+})
+
+-- Curva y animaciones de la config anterior (formato viejo: animation = nombre,on,velocidad,curva[,estilo])
+hl.curve("smooth", { type = "bezier", points = { { 0.25, 0.1 }, { 0.25, 1.0 } } })
+
+hl.animation({ leaf = "windows", enabled = true, speed = 5, bezier = "smooth" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "smooth", style = "popin 80%" })
+hl.animation({ leaf = "border", enabled = true, speed = 8, bezier = "smooth" })
+hl.animation({ leaf = "fade", enabled = true, speed = 5, bezier = "smooth" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "smooth" })

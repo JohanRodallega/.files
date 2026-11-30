@@ -1,0 +1,30 @@
+/* Generado por pywal desde ~/.config/wal/templates/colors-swaync.css (no editar) */
+/* Lo importa ~/.config/swaync/style.css; mismas transparencias que el tema original */
+:root {{
+  --cc-bg: rgba({background.rgb}, 0.85);
+  --noti-border-color: rgba({foreground.rgb}, 0.15);
+  --noti-bg: {background.rgb};
+  --noti-bg-darker: #{background.lighten(8).strip};
+  --noti-bg-hover: #{background.lighten(15).strip};
+  --noti-bg-focus: rgba({color8.rgb}, 0.6);
+  --noti-close-bg: #{color8.strip};
+  --noti-close-bg-hover: #{color8.lighten(15).strip};
+  --text-color: #{foreground.strip};
+  --text-color-disabled: #{color8.strip};
+  --bg-selected: #{color4.strip};
+}}
+
+/* Para temas GTK antiguos que usan @define-color */
+@define-color cc-bg alpha(#{background.strip}, 0.7);
+@define-color noti-border-color alpha(#{foreground.strip}, 0.15);
+@define-color noti-bg alpha(#{background.strip}, 0.8);
+@define-color noti-bg-opaque #{background.strip};
+@define-color noti-bg-darker #{background.lighten(8).strip};
+@define-color noti-bg-hover #{background.lighten(15).strip};
+@define-color noti-bg-hover-opaque #{background.lighten(15).strip};
+@define-color noti-bg-focus alpha(#{color8.strip}, 0.6);
+@define-color noti-close-bg alpha(#{foreground.strip}, 0.1);
+@define-color noti-close-bg-hover alpha(#{foreground.strip}, 0.15);
+@define-color text-color #{foreground.strip};
+@define-color text-color-disabled #{color8.strip};
+@define-color bg-selected #{color4.strip};

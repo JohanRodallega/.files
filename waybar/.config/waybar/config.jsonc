@@ -1,0 +1,245 @@
+// -*- mode: jsonc -*-//
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    // Altura automática: con 30 waybar avisaba y usaba igualmente el mínimo que piden los módulos
+    "height": 44, // la altura mínima que piden los módulos (con menos, waybar avisa)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/submap",
+      //  "sway/scratchpad",
+        "custom/media", // cubre Spotify y cualquier reproductor vía playerctl
+        "custom/weather",
+        "custom/updates"
+    ],
+    "modules-center": [
+        "hyprland/window",
+        "clock"
+    ],
+    "modules-right": [
+        //"mpd",//
+        //"idle_inhibitor",//
+        "pulseaudio",
+        "network",
+        //"power-profiles-daemon",//
+        //"cpu",//
+        //"memory",//
+        "temperature",
+        "backlight",
+        // Sin "keyboard-state": necesita leer /dev/input (grupo input) y se decidió no añadirlo
+        "hyprland/language",
+        "battery",
+        "tray",
+        "custom/notifications",
+        "custom/power"
+    ],
+     //Modules configuration
+     "hyprland/workspaces": {
+         "disable-scroll": true,
+         "warp-on-scroll": false,
+         "format": "{id}",
+          "all-outputs": true,
+          "active-only": false,
+          "persistent-workspaces": {
+        "*": 5
+         //"format": "{icon}",
+         //"persistent-workspaces":{ "*" : 5 },
+         //"format-icons": {
+             //"1": "",
+             //"2": "",
+             //"3": "",
+             //"4": "",
+             //"5": "",
+             //"urgent": "",
+             //"focused": "",
+             //"default": ""
+         }
+     },
+
+
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true // cada barra muestra la ventana activa de su monitor
+    },
+
+    "hyprland/language": {
+        "format": "{short}"
+    },
+
+    "custom/weather": {
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "return-type": "json",
+    "interval": 1800
+      },
+    "hyprland/submap": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    //"sway/scratchpad": {
+    //    "format": "{icon} {count}",
+    //    "show-empty": false,
+    //    "format-icons": ["", ""],
+    //    "tooltip": true,
+    //    "tooltip-format": "{app}: {title}"
+    //},
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 5,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "tray": {
+        //"icon-size": 21,//
+        "spacing": 10
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
+        // "timezone": "America/New_York",
+
+    "clock": {
+        "format": "{:%a %d %b %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+      },
+     
+
+    "cpu": {
+        "format": "{usage}%  ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}%  "
+    },
+    "temperature": {
+        // CPU AMD (k10temp, Tctl). Ruta por dispositivo PCI: hwmonN cambia de número entre arranques
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 85,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": " ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "on-click": "kitty wiremix",
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{volume}% {icon}󰂯",
+        "format-bluetooth-muted": " {icon}",
+        "format-muted": "",
+        "format-source": "",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "󰕾",
+            "headset": "󰕾",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+            }
+
+        },
+    "custom/media": {
+        // El script ya pone el icono 🎵 y no emite "alt", así que {icon} solo duplicaba
+        "format": "{text}",
+        "return-type": "json",
+        "max-length": 40,
+        "interval": 2,
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+
+"custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "on-click": "kitty sudo pacman -Syu"
+},
+
+    "custom/notifications": {
+    "format": "󰂚",
+    "tooltip": false,
+    "on-click": "swaync-client -t",
+    "on-click-right": "swaync-client -C"
+
+    },
+
+    "custom/power": {
+        "format" : "⏻",
+		    "tooltip": false,
+        "on-click": "wlogout"
+        }
+      
+}

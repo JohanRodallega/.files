@@ -1,0 +1,18 @@
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# Respaldos
+*.bak
+
+# Clon git ajeno (temas de kitty), ya sin uso: los colores de kitty vienen de pywal
+kitty/.config/kitty/kitty-themes/
+
+# Secretos y datos de ejecución
+.env
+*.key
+*.pem
+*.log
+*.sock
+*.pid
+__pycache__/
