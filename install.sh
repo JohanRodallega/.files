@@ -7,7 +7,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.config-backup/$(date +%Y%m%d-%H%M)-install"
 
 # Paquetes de Stow (cada uno es <paquete>/.config/...)
-STOW_PACKAGES=(btop fastfetch wlogout swaync wal rofi scripts kitty waybar desktop-integration hypr)
+STOW_PACKAGES=(btop fastfetch wlogout swaync swayosd wal rofi scripts kitty waybar desktop-integration hypr)
 
 # Carpetas de ~/.config compartidas con otros programas: no se mueven enteras,
 # solo los archivos del repo que choquen (stow enlaza archivo a archivo dentro).
@@ -113,16 +113,22 @@ if [[ ! -f "$HOME/.cache/wal/colors.json" ]]; then
 		hecho+=("Aviso: no hay wallpapers en $walldir; copia alguno y ejecuta: wal -i <imagen> -n -e -q")
 	fi
 fi
+# Acento legible de la barra (lo importan waybar y swayosd); sin él su CSS no carga
+if [[ -f "$HOME/.cache/wal/colors.json" && ! -f "$HOME/.cache/wal/colors-waybar-accent.css" ]]; then
+	"$DOTFILES/scripts/.config/scripts/wal-accent.sh" && hecho+=("Color de acento de la barra generado")
+fi
 
 # ---- 3b. Ruta de los colores en waybar ----
 # GTK no admite ~ ni $HOME en @import, y una ruta relativa se resuelve desde la carpeta en la
 # que se ejecuta waybar (no desde style.css), así que la ruta tiene que ser absoluta.
 # El repo trae la de /home/sebastian: si tu usuario es otro, se ajusta aquí.
-waybar_css="$DOTFILES/waybar/.config/waybar/style.css"
-if [[ "$HOME" != "/home/sebastian" ]] && grep -q '/home/sebastian/.cache/wal/' "$waybar_css"; then
-	sed -i "s|/home/sebastian/.cache/wal/|$HOME/.cache/wal/|" "$waybar_css"
-	hecho+=("Ruta de colores de waybar ajustada a $HOME (cambio local, no lo subas al repo)")
-fi
+# Lo mismo para swayosd (también GTK).
+for css in "$DOTFILES/waybar/.config/waybar/style.css" "$DOTFILES/swayosd/.config/swayosd/style.css"; do
+	if [[ "$HOME" != "/home/sebastian" ]] && grep -q '/home/sebastian/.cache/wal/' "$css"; then
+		sed -i "s|/home/sebastian/.cache/wal/|$HOME/.cache/wal/|g" "$css"
+		hecho+=("Ruta de colores ajustada a $HOME en ${css#"$DOTFILES"/} (cambio local, no lo subas al repo)")
+	fi
+done
 
 # ---- 4. Resumen ----
 echo

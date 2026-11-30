@@ -1,7 +1,10 @@
 @import "~/.cache/wal/colors-rofi-dark.rasi"
 
 configuration {
-    modi: "drun";
+    /* Pestañas del lanzador (Super+D): apps y el visor de atajos de Hyprland.
+       Cambiar de pestaña: clic, Shift+←/→ o Ctrl+Tab / Ctrl+Shift+Tab */
+    modi: "drun,Atajos:~/.config/scripts/rofi-atajos.sh";
+    display-drun: "Apps";
     show-icons: true;
 
     font: "JetBrainsMono Nerd Font 12";
@@ -22,11 +25,11 @@ element-icon {
     text-col: @foreground;
 
     selected-col: @selected-normal-background;
-
-    width: 600;
 }
 
 window {
+    /* Ancho para las tres columnas de la pestaña Atajos (combinación, descripción, categoría) */
+    width: 820px;
     transparency: "real";
     location: center;
     anchor: center;
@@ -44,10 +47,45 @@ window {
 mainbox {
     background-color: transparent;
     padding: 20px;
+    /* Pestañas arriba; en los menús -dmenu (wallpaper, portapapeles, apagado) no salen */
+    children: [mode-switcher, inputbar, message, listview];
+}
+
+/* Pestañas Apps / Atajos: clic o Shift+←/→, Ctrl+Tab */
+mode-switcher {
+    background-color: transparent;
+    spacing: 8px;
+    margin: 0 0 10px;
+}
+
+/* La pestaña inactiva solo con borde; la activa, rellena */
+button {
+    padding: 8px;
+    border: 2px;
+    border-radius: 12px;
+    border-color: @bg2-col;
+    background-color: transparent;
+    text-color: @text-col;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @bg2-col;
+}
+
+message {
+    background-color: transparent;
+    border: 0;
+    padding: 6px 4px 0;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @text-col;
 }
 
 inputbar {
-    children: [prompt, entry];
+    children: [prompt, textbox-prompt-colon, entry];
 
     background-color: @bg2-col;
 
@@ -56,14 +94,27 @@ inputbar {
     padding: 12px;
 }
 
+/* El prompt ("Apps", "Atajos", "Sesión"...) en el color del texto: antes usaba
+   @selected-col, que en pywal es igual al fondo del inputbar y no se veía */
 prompt {
     background-color: transparent;
-    text-color: @selected-col;
+    text-color: @text-col;
+}
+
+/* Separador entre el prompt y lo que escribes */
+textbox-prompt-colon {
+    expand: false;
+    str: "›";
+    margin: 0 10px;
+    background-color: transparent;
+    text-color: @text-col;
 }
 
 entry {
     background-color: transparent;
     text-color: @text-col;
+    placeholder: "Buscar…";
+    placeholder-color: @text-col;
 }
 
 listview {

@@ -27,10 +27,11 @@ Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 | Paquete | Enlaza | Contenido |
 |---|---|---|
 | `hypr` | `~/.config/hypr` | Hyprland (`hyprland.lua` + `conf/*.lua`), hyprlock, hypridle (el wallpaper lo pone `awww`) |
-| `waybar` | `~/.config/waybar` | Barra, estilos y scripts (clima, actualizaciones, reproductor) |
+| `waybar` | `~/.config/waybar` | Barra con píldoras; los clics abren los applets de KDE Plasma (`scripts/plasma-popup.sh`) |
+| `swayosd` | `~/.config/swayosd` | Estilo del OSD de volumen y brillo (colores de pywal) |
 | `rofi` | `~/.config/rofi` | Lanzador de apps |
 | `kitty` | `~/.config/kitty` | Terminal |
-| `scripts` | `~/.config/scripts` | Capturas, portapapeles, menú de apagado, wallpapers |
+| `scripts` | `~/.config/scripts` | Capturas, portapapeles, menú de apagado, wallpapers, visor de atajos, popups de Plasma, OSD, visualizador cava |
 | `wal` | `~/.config/wal` | Plantillas de pywal |
 | `swaync` | `~/.config/swaync` | Centro de notificaciones |
 | `wlogout` | `~/.config/wlogout` | Menú de salida |
@@ -45,7 +46,8 @@ Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 | Atajo | Acción |
 |---|---|
 | `SUPER + Enter` | Terminal (kitty) |
-| `SUPER + D` | Lanzador de apps (rofi) |
+| `SUPER + D` | Lanzador (rofi) con dos pestañas: **Apps** y **Atajos** (cambia con clic, `SHIFT + ←/→` o `CTRL + TAB`) |
+| `SUPER + F1` | Ver todos los atajos, con buscador (el lanzador abierto en la pestaña Atajos) |
 | `SUPER + E` | Archivos (Dolphin) |
 | `SUPER + B` | Navegador (Brave) |
 | `SUPER + ALT + B` | Bluetooth (`bluetuith` en kitty) |
@@ -59,7 +61,8 @@ Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 | `SUPER + V` | Flotante / tile |
 | `SUPER + F` / `SUPER + SHIFT + F` | Pantalla completa / maximizar |
 | `SUPER + H J K L` o flechas | Mover el foco (`+ SHIFT` mueve la ventana, `+ CTRL` la redimensiona) |
-| `SUPER + 1…0` | Ir al workspace (`+ SHIFT` envía la ventana) |
+| `SUPER + 1…6` | Ir al workspace (`+ SHIFT` envía la ventana) |
+| `SUPER + rueda` | Workspace siguiente / anterior del monitor actual |
 | `SUPER + TAB` | Workspace anterior |
 | `SUPER + A` / `SUPER + SHIFT + A` | Mostrar scratchpad / enviar al scratchpad |
 | `Print` / `SHIFT + Print` | Captura de un área / pantalla completa |
@@ -69,8 +72,10 @@ Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 | `SUPER + SHIFT + R` | Recargar config |
 | `SUPER + SHIFT + M` | Cerrar sesión de golpe |
 
-La lista completa está en `hypr/.config/hypr/conf/keybinds.lua`.
+Hay exactamente 6 workspaces, fijos por monitor (`hypr/.config/hypr/conf/workspaces.lua`): **1-3 en `HDMI-A-1`** (monitor principal, arranca en el 1) y **4-6 en `eDP-1`** (laptop, arranca en el 4). No se crean más: ni la rueda, ni el gesto de 3 dedos ni Waybar pasan del último.
+
+La lista completa está en `hypr/.config/hypr/conf/keybinds.lua` y se ve con `SUPER + F1`: `scripts/rofi-atajos.sh` la lee en vivo de `hyprctl binds -j`, así que un atajo nuevo aparece solo. Cada atajo lleva `desc = "Categoría: Descripción"` (la categoría agrupa en el visor).
 
 ## Colores (pywal)
 
-`SUPER + W` abre un selector de wallpapers (rofi, carpeta `$(xdg-user-dir PICTURES)/wallpapers`). Al elegir uno, `wallchange.sh` lo pone con `awww`, genera la paleta con pywal (`wal -n`) y `reload-theme.sh` repinta todo: bordes de Hyprland, Waybar, swaync y kitty; rofi y hyprlock toman los colores la próxima vez que se abren. Las plantillas están en `wal/.config/wal/templates/`.
+`SUPER + W` abre un selector de wallpapers (rofi, carpeta `$(xdg-user-dir PICTURES)/wallpapers`). Al elegir uno, `wallchange.sh` lo pone con `awww`, genera la paleta con pywal (`wal -n`) y `reload-theme.sh` repinta todo: bordes de Hyprland, Waybar, swaync y kitty (antes, `wal-accent.sh` elige el acento de la barra: el color de la paleta con mejor contraste sobre el fondo, mínimo 4.5:1); rofi y hyprlock toman los colores la próxima vez que se abren. Las plantillas están en `wal/.config/wal/templates/`.

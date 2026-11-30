@@ -12,6 +12,8 @@ hl.on("hyprland.start", function()
 	-- ~/.cache/awww), así que no hace falta "sleep 1 && awww restore" como antes
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("swaync")
+	-- OSD de volumen/brillo (scripts/osd.sh); solo si swayosd está instalado
+	hl.exec_cmd("sh -c 'command -v swayosd-server >/dev/null && exec swayosd-server'")
 
 	-- Bloqueo y suspensión por inactividad (ver hypridle.conf)
 	hl.exec_cmd("hypridle")

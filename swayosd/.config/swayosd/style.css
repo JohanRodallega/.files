@@ -1,0 +1,59 @@
+/* OSD de volumen y brillo (swayosd) con los colores de pywal, a juego con waybar.
+   Ruta absoluta: GTK no resuelve bien las relativas. reload-theme.sh reinicia
+   swayosd-server al cambiar de wallpaper para que vuelva a leer los colores. */
+@import url("file:///home/sebastian/.cache/wal/colors-waybar.css");
+/* @accent (lo genera scripts/wal-accent.sh): el mismo acento legible que el reloj de waybar */
+@import url("file:///home/sebastian/.cache/wal/colors-waybar-accent.css");
+
+window#osd {
+  border-radius: 14px;
+  border: 1px solid alpha(@foreground, 0.12);
+  background: alpha(@background, 0.92);
+}
+
+window#osd #container {
+  margin: 14px 18px;
+}
+
+window#osd image,
+window#osd label {
+  color: @foreground;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 6px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: alpha(@foreground, 0.15);
+}
+
+/* Barra de progreso en el color de acento (el mismo del reloj de waybar) */
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: @accent;
+}
+
+window#osd segment {
+  margin-left: 8px;
+}
+
+window#osd segment:first-child {
+  margin-left: 0;
+}

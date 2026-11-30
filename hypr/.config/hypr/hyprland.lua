@@ -3,6 +3,7 @@
 -- Docs: https://wiki.hypr.land/configuring/
 
 require("conf.monitors")
+require("conf.workspaces")
 require("conf.env")
 require("conf.autostart")
 require("conf.look")

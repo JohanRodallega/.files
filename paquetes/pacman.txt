@@ -48,6 +48,7 @@ cachyos-v4-mirrorlist
 cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
+cava
 char-white
 chwd
 claude-code
@@ -104,6 +105,7 @@ hyprlock
 inetutils
 iwd
 jfsutils
+jq
 kate
 kcalc
 kde-gtk-config
@@ -216,6 +218,7 @@ steam
 stow
 sudo
 swaync
+swayosd
 switcheroo-control
 syncthing
 sysfsutils

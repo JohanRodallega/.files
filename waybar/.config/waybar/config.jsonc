@@ -1,245 +1,244 @@
-// -*- mode: jsonc -*-//
+// -*- mode: jsonc -*-
+// Waybar: barra fina arriba con módulos agrupados en "píldoras".
+// Los clics abren los applets reales de KDE Plasma (scripts/plasma-popup.sh) y los
+// clics derechos el módulo de Ajustes del sistema (kcmshell6), como en el panel de KDE.
+// Estilo en style.css; colores de pywal (~/.cache/wal/colors-waybar.css).
 {
-    // "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    // Altura automática: con 30 waybar avisaba y usaba igualmente el mínimo que piden los módulos
-    "height": 44, // la altura mínima que piden los módulos (con menos, waybar avisa)
-    // "width": 1280, // Waybar width
-    "spacing": 4, // Gaps between modules (4px)
-    // Choose the order of the modules
-    "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/submap",
-      //  "sway/scratchpad",
-        "custom/media", // cubre Spotify y cualquier reproductor vía playerctl
-        "custom/weather",
-        "custom/updates"
-    ],
-    "modules-center": [
-        "hyprland/window",
-        "clock"
-    ],
-    "modules-right": [
-        //"mpd",//
-        //"idle_inhibitor",//
-        "pulseaudio",
-        "network",
-        //"power-profiles-daemon",//
-        //"cpu",//
-        //"memory",//
-        "temperature",
-        "backlight",
-        // Sin "keyboard-state": necesita leer /dev/input (grupo input) y se decidió no añadirlo
-        "hyprland/language",
-        "battery",
-        "tray",
-        "custom/notifications",
-        "custom/power"
-    ],
-     //Modules configuration
-     "hyprland/workspaces": {
-         "disable-scroll": true,
-         "warp-on-scroll": false,
-         "format": "{id}",
-          "all-outputs": true,
-          "active-only": false,
-          "persistent-workspaces": {
-        "*": 5
-         //"format": "{icon}",
-         //"persistent-workspaces":{ "*" : 5 },
-         //"format-icons": {
-             //"1": "",
-             //"2": "",
-             //"3": "",
-             //"4": "",
-             //"5": "",
-             //"urgent": "",
-             //"focused": "",
-             //"default": ""
-         }
-     },
+    "layer": "top",
+    "position": "top",
+    // 36 px: píldoras de 26 px (margen de 5) con iconos de 15 px; con menos alto del que
+    // piden las píldoras waybar avisa y lo ignora
+    "height": 36,
+    "spacing": 6, // hueco entre píldoras
 
+    "modules-left": ["group/inicio", "tray"],
+    "modules-center": [],
+    "modules-right": ["privacy", "custom/updates", "group/sistema", "group/hora", "custom/notifications", "custom/power"],
 
-    "hyprland/window": {
-        "max-length": 50,
-        "separate-outputs": true // cada barra muestra la ventana activa de su monitor
+    // ---------- Izquierda ----------
+
+    // Píldora con logo + workspaces + visualizador de audio
+    "group/inicio": {
+        "orientation": "inherit",
+        "modules": ["custom/logo", "hyprland/workspaces", "custom/cava"]
+    },
+
+    // Logo de CachyOS (Nerd Font U+F385): abre el lanzador, como el menú de KDE
+    "custom/logo": {
+        "format": "󰮯", // pacman (Nerd Font U+F0BAF)
+        "tooltip": false,
+        "on-click": "rofi -show drun"
+    },
+
+    // Workspaces como puntos: el texto va vacío y el punto lo dibuja style.css.
+    // Cada barra muestra solo los de su monitor (1-3 en HDMI-A-1, 4-6 en eDP-1). Los 6 son
+    // persistentes en Hyprland (conf/workspaces.lua) y waybar toma esas reglas: no se
+    // repiten aquí con persistent-workspaces
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": { "default": "" },
+        "all-outputs": false,
+        "disable-scroll": false,
+        // La rueda recorre solo los escritorios existentes del monitor (m±1), igual que
+        // Super+rueda: nunca crea uno nuevo ni salta al otro monitor
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"m-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"m+1\" })'",
+        "warp-on-scroll": false
+    },
+
+    // Barras de audio con cava; se oculta solo en silencio o si cava no está instalado
+    "custom/cava": {
+        "exec": "~/.config/scripts/cava-waybar.sh",
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.mediacontroller"
+    },
+
+    // Bandeja del sistema (StatusNotifierItem): iconos con su menú al clic derecho
+    "tray": {
+        "icon-size": 17,
+        "spacing": 10
+    },
+
+    // ---------- Derecha ----------
+
+    // Micrófono / compartir pantalla en uso: solo aparece mientras algo los usa
+    "privacy": {
+        "icon-size": 16,
+        "icon-spacing": 6,
+        "transition-duration": 250,
+        "modules": [
+            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 20 },
+            { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 20 }
+        ],
+        // cava captura el audio para el visualizador: no es "micrófono en uso"
+        "ignore-monitor": true,
+        "ignore": [{ "type": "audio-in", "name": "cava" }]
+    },
+
+    // Actualizaciones pendientes (repos + AUR): solo aparece si hay alguna.
+    // checkupdates tarda unos segundos, pero cada módulo custom corre en su propio hilo
+    // y no bloquea la barra. Al terminar la actualización, la señal 8 lo refresca.
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/updates.sh",
+        "return-type": "json",
+        "interval": 1800,
+        "signal": 8,
+        // yay -Syu actualiza repos y AUR (llama a sudo pacman por dentro); kitty no se
+        // cierra al terminar para poder leer el resultado. Luego se borra la caché del
+        // script y la señal 8 recalcula el módulo
+        "on-click": "kitty --title 'Actualizar sistema' bash -c 'yay -Syu; echo; read -rp \"Pulsa Enter para cerrar \"; rm -f \"$XDG_RUNTIME_DIR/waybar-updates.json\"; pkill -RTMIN+8 -x waybar'"
+    },
+
+    // Píldora de estado: idioma, red, VPN, bluetooth, volumen y batería
+    "group/sistema": {
+        "orientation": "inherit",
+        "modules": [
+            "hyprland/language",
+            "network",
+            "custom/vpn",
+            "bluetooth",
+            "wireplumber",
+            "temperature",
+            "battery"
+        ]
     },
 
     "hyprland/language": {
-        "format": "{short}"
+        "format": "{shortDescription}", // dos letras ("es"), como "ru" en la referencia
+        "tooltip-format": "{long}",
+        "on-click-right": "kcmshell6 kcm_keyboard"
     },
 
-    "custom/weather": {
-    "exec": "~/.config/waybar/scripts/weather.sh",
-    "return-type": "json",
-    "interval": 1800
-      },
-    "hyprland/submap": {
-        "format": "<span style=\"italic\">{}</span>"
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈂",
+        "format-disconnected": "󰤭",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"], // según la señal
+        "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+        "tooltip-format-ethernet": "Cable ({ifname})\n{ipaddr}",
+        "tooltip-format-disconnected": "Sin conexión",
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.networkmanagement",
+        "on-click-right": "kcmshell6 kcm_networkmanagement"
     },
-    //"sway/scratchpad": {
-    //    "format": "{icon} {count}",
-    //    "show-empty": false,
-    //    "format-icons": ["", ""],
-    //    "tooltip": true,
-    //    "tooltip-format": "{app}: {title}"
-    //},
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
+
+    // Solo visible con una VPN/WireGuard activa en NetworkManager
+    "custom/vpn": {
+        "exec": "~/.config/scripts/vpn-waybar.sh",
+        "return-type": "json",
         "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.networkmanagement"
     },
-    "idle_inhibitor": {
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "", // sin adaptador: oculto
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "Conectado a:\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.bluetooth",
+        "on-click-right": "kcmshell6 kcm_bluetooth"
+    },
+
+    "wireplumber": {
         "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
+        "format-muted": "󰝟",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "tooltip-format": "{node_name}: {volume}%",
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.volume",
+        "on-click-middle": "~/.config/scripts/osd.sh mute",
+        "on-click-right": "kcmshell6 kcm_pulseaudio",
+        // La rueda pasa por osd.sh para mostrar el OSD (swayosd) como las teclas
+        "on-scroll-up": "~/.config/scripts/osd.sh vol-up",
+        "on-scroll-down": "~/.config/scripts/osd.sh vol-down"
     },
-    "tray": {
-        //"icon-size": 21,//
-        "spacing": 10
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
-    },
-        // "timezone": "America/New_York",
 
-    "clock": {
-        "format": "{:%a %d %b %H:%M}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
-      },
-     
-
-    "cpu": {
-        "format": "{usage}%  ",
-        "tooltip": false
-    },
-    "memory": {
-        "format": "{}%  "
-    },
+    // Temperatura de la CPU (AMD k10temp, Tctl). Ruta por dispositivo PCI: no cambia entre
+    // arranques como los números de hwmonN. Acento desde 75 °C, rojo desde 85 °C.
     "temperature": {
-        // CPU AMD (k10temp, Tctl). Ruta por dispositivo PCI: hwmonN cambia de número entre arranques
         "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
         "input-filename": "temp1_input",
+        "interval": 5,
+        "warning-threshold": 75,
         "critical-threshold": 85,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""]
+        "format": "<span size='118%'>󰔏</span> {temperatureC}°",
+        "format-warning": "<span size='118%'>󰔐</span> {temperatureC}°",
+        "format-critical": "<span size='118%'>󰸁</span> {temperatureC}°",
+        "tooltip-format": "CPU: {temperatureC} °C",
+        "on-click": "plasma-systemmonitor",
+        "on-click-right": "kitty --title btop btop"
     },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
+
+    // Porcentaje solo en el tooltip, salvo con poca batería (< 30 %)
     "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
+        "bat": "BAT1",
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon}",
+        "format-warning": "{icon} {capacity}%",
+        "format-critical": "{icon} {capacity}%",
+        "format-charging": "󰂄",
+        "format-charging-warning": "󰂄 {capacity}%",
+        "format-charging-critical": "󰂄 {capacity}%",
+        "format-plugged": "󰚥",
+        "format-full": "󰚥",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "Batería: {capacity}% · {timeTo}",
+        // El applet de batería de Plasma incluye perfiles de energía y brillo
+        "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.battery",
+        "on-click-right": "kcmshell6 kcm_powerdevilprofilesconfig"
     },
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
-    },
-    "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": " ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
-    },
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "on-click": "kitty wiremix",
-        "format": "{icon} {volume}%",
-        "format-bluetooth": "{volume}% {icon}󰂯",
-        "format-bluetooth-muted": " {icon}",
-        "format-muted": "",
-        "format-source": "",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "󰕾",
-            "headset": "󰕾",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["󰕿", "󰖀", "󰕾"]
-            }
 
-        },
-    "custom/media": {
-        // El script ya pone el icono 🎵 y no emite "alt", así que {icon} solo duplicaba
-        "format": "{text}",
+    // Píldora de hora: clima + reloj (si el clima falla se oculta y queda solo el reloj)
+    "group/hora": {
+        "orientation": "inherit",
+        "modules": ["custom/weather", "clock"]
+    },
+
+    // Clima de wttr.in; la ubicación está en ~/.config/weather/location (fuera del repo)
+    "custom/weather": {
+        "exec": "~/.config/waybar/scripts/weather.sh",
         "return-type": "json",
-        "max-length": 40,
-        "interval": 2,
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+        "interval": 900
     },
 
-"custom/updates": {
-    "exec": "~/.config/waybar/scripts/updates.sh",
-    "return-type": "json",
-    "interval": 1800,
-    "on-click": "kitty sudo pacman -Syu"
-},
+    // Sin on-click por ahora (el calendario de Plasma queda pendiente); solo tooltip.
+    // El icono va con <span> para agrandarlo sin agrandar los dígitos
+    "clock": {
+        "format": "<span size='118%'>󰃭</span> {:%H:%M}",
+        "tooltip-format": "{:%A, %d de %B de %Y}"
+    },
 
+    // Notificaciones (swaync): campana con el número de pendientes; tachada en "No molestar".
+    // scripts/notif-waybar.sh: swaync-client -swb avisa en cada cambio (sin sondeo) y oculta el 0.
     "custom/notifications": {
-    "format": "󰂚",
-    "tooltip": false,
-    "on-click": "swaync-client -t",
-    "on-click-right": "swaync-client -C"
-
+        "exec": "~/.config/scripts/notif-waybar.sh",
+        "return-type": "json",
+        "escape": true,
+        "format": "{icon}{text}",
+        "format-icons": {
+            "notification": "󰂚 ",
+            "none": "󰂜",
+            "dnd-notification": "󰂛 ",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󰂚 ",
+            "inhibited-none": "󰂜",
+            "dnd-inhibited-notification": "󰂛 ",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "tooltip": true,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw"
     },
 
     "custom/power": {
-        "format" : "⏻",
-		    "tooltip": false,
+        // 󰤆 (Material Design) en vez de ⏻: es de la misma familia que los iconos de estado
+        // y con el mismo font-size se ve del mismo tamaño
+        "format": "󰤆",
+        "tooltip": false,
         "on-click": "wlogout"
-        }
-      
+    }
 }

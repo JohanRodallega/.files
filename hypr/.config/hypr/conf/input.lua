@@ -17,9 +17,15 @@ hl.config({
 			natural_scroll = false,
 		},
 	},
+
+	gestures = {
+		-- Deslizar más allá del último escritorio no crea uno nuevo (solo hay 6).
+		-- workspace_swipe_use_r queda en false: el gesto recorre solo los del monitor actual
+		workspace_swipe_create_new = false,
+	},
 })
 
--- Deslizar 3 dedos en el touchpad para cambiar de workspace
+-- Deslizar 3 dedos en el touchpad para cambiar de workspace (dentro del monitor)
 hl.gesture({
 	fingers = 3,
 	direction = "horizontal",
