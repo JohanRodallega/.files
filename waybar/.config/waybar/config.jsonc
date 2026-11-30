@@ -12,8 +12,8 @@
     "spacing": 6, // hueco entre píldoras
 
     "modules-left": ["group/inicio", "tray"],
-    "modules-center": [],
-    "modules-right": ["custom/gamemode", "privacy", "custom/updates", "group/sistema", "group/hora", "custom/notifications", "custom/power"],
+    "modules-center": ["group/hora"], // clima + reloj, centrados como en GNOME
+    "modules-right": ["custom/gamemode", "privacy", "custom/updates", "group/sistema", "group/acciones"],
 
     // ---------- Izquierda ----------
 
@@ -202,6 +202,8 @@
         "on-click-right": "kcmshell6 kcm_powerdevilprofilesconfig"
     },
 
+    // ---------- Centro ----------
+
     // Píldora de hora: clima + reloj (si el clima falla se oculta y queda solo el reloj)
     "group/hora": {
         "orientation": "inherit",
@@ -220,6 +222,12 @@
     "clock": {
         "format": "<span size='118%'>󰃭</span> {:%H:%M}",
         "tooltip-format": "{:%A, %d de %B de %Y}"
+    },
+
+    // Píldora de acciones: notificaciones + apagado
+    "group/acciones": {
+        "orientation": "inherit",
+        "modules": ["custom/notifications", "custom/power"]
     },
 
     // Notificaciones (swaync): campana con el número de pendientes; tachada en "No molestar".

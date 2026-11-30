@@ -58,7 +58,8 @@ tooltip label {
 #privacy,
 #custom-updates,
 #sistema,
-#hora {
+#hora,
+#acciones {
     background: @pildora;
     border-radius: 10px;
     margin: 5px 0;
@@ -245,10 +246,14 @@ tooltip label {
     color: @acento;
 }
 
-/* Notificaciones: sin píldora, como el apagado. Con pendientes, en el acento */
+/* Píldora de acciones: notificaciones + apagado. Con pendientes, la campana va en el acento */
+#acciones {
+    padding: 0 4px 0 11px; /* a la derecha el hueco lo pone #custom-power (ver abajo) */
+}
+
 #custom-notifications {
     font-size: 15px;
-    padding: 0 4px 0 10px;
+    padding: 0 6px 0 0;
 }
 
 #custom-notifications.notification,
@@ -265,8 +270,10 @@ tooltip label {
     color: @acento;
 }
 
-/* Apagado: sin píldora, solo el icono */
+/* Apagado: dentro de la píldora de acciones.
+   El glifo 󰤆 es más ancho que su celda en la fuente y sobresale por la derecha: sin
+   padding-right, GTK lo recorta por la mitad. Los 7 px le dejan sitio para dibujarse */
 #custom-power {
     font-size: 15px; /* igual que los iconos de estado */
-    padding: 0 8px 0 10px;
+    padding: 0 7px 0 6px;
 }
