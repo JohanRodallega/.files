@@ -110,8 +110,21 @@
             "bluetooth",
             "wireplumber",
             "temperature",
+            "idle_inhibitor",
             "battery"
         ]
+    },
+
+    // Evitar bloqueo/suspensión por inactividad (taza llena = activo). Sustituye al
+    // interruptor manual del applet de batería de Plasma: ese se pierde al cerrar el popup
+    // porque plasma-popup.sh termina plasmawindowed y la inhibición muere con el proceso.
+    // Este usa el protocolo idle-inhibit de Wayland, que hypridle respeta, y dura mientras
+    // waybar siga abierto (al reiniciar sesión vuelve a desactivado)
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "󰅶", "deactivated": "󰛊" },
+        "tooltip-format-activated": "Sin bloqueo automático (activo)",
+        "tooltip-format-deactivated": "Bloqueo automático normal"
     },
 
     "hyprland/language": {

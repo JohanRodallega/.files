@@ -76,6 +76,7 @@ tooltip label {
 #wireplumber:hover,
 #temperature:hover,
 #battery:hover,
+#idle_inhibitor:hover,
 #custom-updates:hover,
 #custom-power:hover {
     color: @acento;
@@ -190,6 +191,7 @@ tooltip label {
 #custom-vpn,
 #bluetooth,
 #wireplumber,
+#idle_inhibitor,
 #battery {
     font-size: 15px;
     padding: 0 6px;
@@ -223,6 +225,15 @@ tooltip label {
 
 #temperature.critical {
     color: @alerta;
+}
+
+/* Inhibidor de inactividad: tenue apagado, acento encendido para que se note */
+#idle_inhibitor.deactivated {
+    color: @tenue;
+}
+
+#idle_inhibitor.activated {
+    color: @acento;
 }
 
 #battery.warning:not(.charging) {
