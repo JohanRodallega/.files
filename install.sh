@@ -117,6 +117,15 @@ fi
 if [[ -f "$HOME/.cache/wal/colors.json" && ! -f "$HOME/.cache/wal/colors-waybar-accent.css" ]]; then
 	"$DOTFILES/scripts/.config/scripts/wal-accent.sh" && hecho+=("Color de acento de la barra generado")
 fi
+# Apps Qt/KDE con los colores de pywal (esquema PywalA/PywalB). kdeglobals es compartido:
+# también cambia el esquema de la sesión de Plasma. Si falla, no detiene la instalación.
+if [[ -f "$HOME/.cache/wal/colors.json" ]] && command -v plasma-apply-colorscheme >/dev/null; then
+	if "$DOTFILES/scripts/.config/scripts/wal-kde.sh"; then
+		hecho+=("Esquema de color de KDE generado desde pywal y aplicado")
+	else
+		hecho+=("Aviso: no se pudo aplicar el esquema de KDE (ejecuta ~/.config/scripts/wal-kde.sh)")
+	fi
+fi
 
 # ---- 3b. Ruta de los colores en waybar ----
 # GTK no admite ~ ni $HOME en @import, y una ruta relativa se resuelve desde la carpeta en la

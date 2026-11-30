@@ -20,7 +20,9 @@ hl.config({
 		},
 
 		resize_on_border = true,
-		allow_tearing = false,
+		-- Tearing: menos latencia en juegos. Solo actúa en ventanas con la regla immediate
+		-- (conf/rules.lua) y en pantalla completa; el resto del escritorio no cambia.
+		allow_tearing = true,
 		layout = "dwindle",
 	},
 
@@ -80,3 +82,11 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "smooth"
 hl.animation({ leaf = "border", enabled = true, speed = 8, bezier = "smooth" })
 hl.animation({ leaf = "fade", enabled = true, speed = 5, bezier = "smooth" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "smooth" })
+
+-- Modo juego activo (scripts/gamemode.sh crea este archivo): si la config se recarga
+-- (p. ej. al cambiar el wallpaper) se vuelve a aplicar en vez de perderse a medias.
+local modo_juego = io.open((os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/hypr-gamemode", "r")
+if modo_juego then
+	modo_juego:close()
+	hl.config(require("conf.gamemode"))
+end

@@ -5,6 +5,10 @@
 # Acento legible de waybar/swayosd (colors-waybar-accent.css): se recalcula con cada paleta
 "$HOME/.config/scripts/wal-accent.sh"
 
+# Apps Qt/KDE (Dolphin, Ajustes, popups de Plasma): esquema de color desde pywal, usa el acento
+# anterior. En segundo plano: si falla o tarda no frena el resto (las apps abiertas cambian en vivo)
+"$HOME/.config/scripts/wal-kde.sh" >/dev/null 2>&1 &
+
 # Hyprland: vuelve a leer conf/look.lua -> bordes con colors-hyprland.lua
 hyprctl reload >/dev/null
 

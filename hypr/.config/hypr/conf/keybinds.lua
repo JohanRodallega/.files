@@ -5,7 +5,7 @@
 -- (Super+F1 o la pestaña Atajos de Super+D, scripts/rofi-atajos.sh) lee
 -- `hyprctl binds -j`, agrupa por lo que va antes de ": " y muestra el resto.
 -- Categorías: Aplicaciones, Sesión, Capturas, Ventanas, Foco, Mover, Tamaño,
--- Ratón, Escritorios, Scratchpad, Multimedia. Un atajo nuevo sin desc sale en
+-- Ratón, Escritorios, Scratchpad, Juegos, Multimedia. Un atajo nuevo sin desc sale en
 -- el visor como "Sin categoría".
 
 local P = require("conf.programs")
@@ -96,6 +96,10 @@ hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }), { desc = "Esc
 -- Scratchpad: un workspace oculto que aparece encima de todo
 hl.bind(mod .. " + A", hl.dsp.workspace.toggle_special("magic"), { desc = "Scratchpad: Mostrar/ocultar" })
 hl.bind(mod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:magic" }), { desc = "Scratchpad: Enviar la ventana" })
+
+---- Juegos ----
+-- Modo juego: sin animaciones, blur, sombras, redondeo ni huecos (scripts/gamemode.sh)
+hl.bind(mod .. " + SHIFT + G", hl.dsp.exec_cmd(S .. "/gamemode.sh toggle"), { desc = "Juegos: Activar/desactivar el modo juego" })
 
 ---- Teclas multimedia ----
 -- Las opciones van en una función para poder añadir la desc a cada atajo

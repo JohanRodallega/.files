@@ -13,7 +13,7 @@
 
     "modules-left": ["group/inicio", "tray"],
     "modules-center": [],
-    "modules-right": ["privacy", "custom/updates", "group/sistema", "group/hora", "custom/notifications", "custom/power"],
+    "modules-right": ["custom/gamemode", "privacy", "custom/updates", "group/sistema", "group/hora", "custom/notifications", "custom/power"],
 
     // ---------- Izquierda ----------
 
@@ -61,6 +61,16 @@
     },
 
     // ---------- Derecha ----------
+
+    // Modo juego (Super+Shift+G, scripts/gamemode.sh): solo aparece con el modo activo.
+    // Sin sondeo: el script corre una vez al arrancar y gamemode.sh lo refresca con la
+    // señal 9 (pkill -RTMIN+9 -x waybar) cada vez que cambia. Clic: desactivarlo
+    "custom/gamemode": {
+        "exec": "~/.config/scripts/gamemode.sh waybar",
+        "return-type": "json",
+        "signal": 9,
+        "on-click": "~/.config/scripts/gamemode.sh off"
+    },
 
     // Micrófono / compartir pantalla en uso: solo aparece mientras algo los usa
     "privacy": {

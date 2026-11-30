@@ -54,6 +54,7 @@ tooltip label {
 /* Cada grupo (o módulo suelto) es una píldora redondeada sobre la barra */
 #inicio,
 #tray,
+#custom-gamemode,
 #privacy,
 #custom-updates,
 #sistema,
@@ -163,6 +164,17 @@ tooltip label {
 
 #privacy-item {
     padding: 0 2px;
+}
+
+/* Modo juego: solo aparece activo; mando en el acento para que se note */
+#custom-gamemode {
+    font-size: 15px;
+    padding: 0 11px;
+    color: @acento;
+}
+
+#custom-gamemode:hover {
+    background: @pildora-hover;
 }
 
 /* Actualizaciones pendientes: solo aparece si hay alguna */

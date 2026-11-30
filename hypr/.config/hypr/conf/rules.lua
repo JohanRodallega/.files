@@ -99,6 +99,38 @@ hl.on("window.active", function(w)
 	end
 end)
 
+---- Steam y juegos (el escritorio de cada uno está en conf/apps.lua) ----
+-- Steam (XWayland, clase "steam"): solo la ventana principal (título "Steam") va en
+-- mosaico; amigos, chats, ajustes, propiedades, avisos... flotan donde Steam los ponga.
+hl.window_rule({
+	name = "steam-auxiliares",
+	match = { class = "^steam$", title = "negative:^Steam$" },
+	float = true,
+})
+
+-- Diálogos conocidos de Steam, además centrados (español latino e inglés). No se centra
+-- todo: los avisos de "amigo conectado" son ventanas propias que van en la esquina.
+-- El "." de "Configuraciones de.Steam" es a propósito: Steam usa un espacio duro (U+00A0).
+hl.window_rule({
+	name = "steam-dialogos",
+	match = {
+		class = "^steam$",
+		title = "^(Lista de amigos|Friends List|Configuraciones de.Steam|Ajustes de.Steam|Steam Settings|Steam - (Noticias|News).*|.*(Propiedades|Properties).*|Steam Guard.*|(Añadir|Agregar) un juego|Add a Game|Activ.*producto.*|Product Activation)$",
+	},
+	center = true,
+})
+
+-- Juegos de Steam (steam_app_<id>) y gamescope: tearing (immediate) para menos latencia.
+-- Solo tiene efecto en pantalla completa y con general.allow_tearing (conf/look.lua).
+-- No se fuerza fullscreen por regla: los lanzadores (Paradox, Rockstar, EA...) son ventanas
+-- pequeñas con la misma clase y quedarían estirados o rotos, y cada juego ya elige su modo.
+-- No bloquear la pantalla jugando lo cubre la regla idle-inhibit-fullscreen de arriba.
+hl.window_rule({
+	name = "juegos-tearing",
+	match = { class = "^(steam_app_\\d+|gamescope)$" },
+	immediate = true,
+})
+
 ---- Capas ----
 -- Efecto vidrio en la barra: desenfoca lo que hay detrás (el fondo es semitransparente).
 -- ignore_alpha: no desenfocar los píxeles casi transparentes (bordes redondeados, sombras).
