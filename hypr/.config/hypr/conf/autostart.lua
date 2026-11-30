@@ -21,4 +21,12 @@ hl.on("hyprland.start", function()
 	-- Historial del portapapeles (texto e imágenes)
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+
+	-- Icono de control de ventiladores (nbfc-linux) en la bandeja de Waybar
+	hl.exec_cmd("nbfc-qt-tray")
+
+	-- Monitor primario de XWayland: HDMI-A-1. Sin primario, Wine pone la pantalla completa en
+	-- 0,0 (eDP-1) y encierra el cursor ahí mientras el juego se ve en el escritorio 3 (HDMI):
+	-- los clics no le llegan (pasaba con Marvel Rivals). Reintenta hasta que XWayland esté listo.
+	hl.exec_cmd("sh -c 'for i in $(seq 20); do xrandr --output HDMI-A-1 --primary 2>/dev/null && exit; sleep 0.5; done'")
 end)
