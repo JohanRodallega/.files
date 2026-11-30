@@ -31,6 +31,9 @@ hl.bind(mod .. " + ALT + C", hl.dsp.exec_cmd("kitty cliamp"), { desc = "Aplicaci
 ---- Sesión ----
 hl.bind(mod .. " + M", hl.dsp.exec_cmd(S .. "/powermenu.sh"), { desc = "Sesión: Menú de apagado" })
 hl.bind(mod .. " + ESCAPE", hl.dsp.exec_cmd("loginctl lock-session"), { desc = "Sesión: Bloquear pantalla" })
+-- Rescate si la pantalla de bloqueo se congela (locked = funcionan aun con la sesión bloqueada)
+hl.bind(mod .. " + CTRL + ESCAPE", hl.dsp.exec_cmd(S .. "/wake-displays.sh"), { locked = true, desc = "Sesión: Redibujar pantallas (si se congelan)" })
+hl.bind(mod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(S .. "/restart-lock.sh"), { locked = true, desc = "Sesión: Reiniciar pantalla de bloqueo" })
 hl.bind(mod .. " + SHIFT + M", hl.dsp.exit(), { desc = "Sesión: Cerrar sesión de golpe" })
 hl.bind(mod .. " + SHIFT + R", hl.dsp.reload_config(), { desc = "Sesión: Recargar config" })
 

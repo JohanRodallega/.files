@@ -67,6 +67,9 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = false,
+		-- Si hyprlock se cae, permite relanzarlo desde una TTY (Ctrl+Alt+F3) en vez de
+		-- quedar atrapado en la pantalla roja de "lockdead" y tener que apagar.
+		allow_session_lock_restore = true,
 	},
 
 	layers = {
