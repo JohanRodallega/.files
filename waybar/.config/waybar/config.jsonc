@@ -46,9 +46,11 @@
         "warp-on-scroll": false
     },
 
-    // Barras de audio con cava; se oculta solo en silencio o si cava no está instalado
+    // Barras de audio con cava. En silencio quedan barras planas tenues (clase "silencio")
+    // para que la píldora no cambie de ancho; solo se oculta si cava no está instalado
     "custom/cava": {
         "exec": "~/.config/scripts/cava-waybar.sh",
+        "return-type": "json",
         "format": "{}",
         "tooltip": false,
         "on-click": "~/.config/scripts/plasma-popup.sh org.kde.plasma.mediacontroller"

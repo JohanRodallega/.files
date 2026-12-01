@@ -146,6 +146,16 @@ tooltip label {
     font-size: 11px;
     color: alpha(@foreground, 0.7);
     padding: 0 2px 0 8px;
+    transition: color 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* En silencio: barras planas, más apagadas (el acento del hover sigue mandando) */
+#custom-cava.silencio {
+    color: @tenue;
+}
+
+#custom-cava.silencio:hover {
+    color: @acento;
 }
 
 #tray {
