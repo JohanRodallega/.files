@@ -7,13 +7,14 @@ configuration {
     display-drun: "Apps";
     show-icons: true;
 
+    /* Búsqueda difusa ("fcx" encuentra Firefox) y lo más parecido arriba */
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+
     font: "JetBrainsMono Nerd Font 12";
 
     drun-display-format: "{name}";
-}
-
-element-icon {
-    size: 28px;
 }
 
 * {
@@ -28,8 +29,9 @@ element-icon {
 }
 
 window {
-    /* Ancho para las tres columnas de la pestaña Atajos (combinación, descripción, categoría) */
-    width: 820px;
+    /* Ancho del lanzador de apps; Super+F1 (Atajos) lo abre a 820px para sus tres columnas
+       (en conf/programs.lua) */
+    width: 600px;
     transparency: "real";
     location: center;
     anchor: center;
