@@ -14,7 +14,9 @@ hl.monitor({
 -- Sin vrr: el EDID anuncia FreeSync por HDMI (60-180 Hz), pero el driver (amdgpu, DCN 1.0)
 -- marca la salida como vrr_capable = 0. Con vrr = 2, cada pantalla completa intentaba
 -- activarlo, fallaba ("No Adaptive sync support for output") y forzaba un modeset que
--- apagaba el monitor un segundo. Comprobar soporte: hyprctl monitors -j → vrrCapable.
+-- apagaba el monitor un segundo. Comprobar soporte: en el log de Hyprland
+-- (/run/user/1000/hypr/*/hyprland.log) buscar "incapable of vrr"; hyprctl monitors -j
+-- solo trae "vrr" (si está activo ahora), no si la salida lo admite.
 -- eDP-1 tampoco lleva vrr: el panel del laptop no lo soporta.
 hl.monitor({
 	output = "HDMI-A-1",

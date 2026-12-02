@@ -129,6 +129,7 @@ lib32-vulkan-icd-loader
 lib32-vulkan-radeon
 libdvdcss
 libgsf
+libnotify
 libopenraw
 libva-nvidia-driver
 linux-cachyos
@@ -192,6 +193,7 @@ plasma-nm
 plasma-pa
 plasma-systemmonitor
 plasma-thunderbolt
+playerctl
 plocate
 plymouth
 pnpm
@@ -211,6 +213,7 @@ rsync
 s-nail
 satty
 sg3_utils
+shellcheck
 shelly
 slurp
 smartmontools
@@ -259,6 +262,7 @@ xdg-utils
 xf86-video-amdgpu
 xfsprogs
 xl2tpd
+xorg-xrandr
 xsettingsd
 yay
 yazi

@@ -84,7 +84,7 @@ La lista completa está en `hypr/.config/hypr/conf/keybinds.lua` y se ve con `SU
 
 ## Colores (pywal)
 
-`SUPER + W` abre un selector de wallpapers (rofi, carpeta `$(xdg-user-dir PICTURES)/wallpapers`). Al elegir uno, `wallchange.sh` lo pone con `awww`, genera la paleta con pywal (`wal -n`) y `reload-theme.sh` repinta todo: bordes de Hyprland, Waybar, swaync y kitty (antes, `wal-accent.sh` elige el acento de la barra: el color de la paleta con mejor contraste sobre el fondo, mínimo 4.5:1); rofi y hyprlock toman los colores la próxima vez que se abren. Las plantillas están en `wal/.config/wal/templates/`.
+`SUPER + W` abre un selector de wallpapers (rofi, carpeta `$(xdg-user-dir PICTURES)/wallpapers`). Al elegir uno, `wallchange.sh` lo pone con `awww`, genera la paleta con pywal (`wal -n`) y `reload-theme.sh` repinta todo: bordes de Hyprland, Waybar, swaync, kitty y los avisos de volumen/brillo de swayosd (antes, `wal-accent.sh` elige el acento de la barra: el color de la paleta con mejor contraste sobre el fondo, mínimo 4.5:1); rofi y hyprlock toman los colores la próxima vez que se abren. Las plantillas están en `wal/.config/wal/templates/`.
 
 - **KDE/Qt**: `scripts/wal-kde.sh` crea un esquema de color de KDE (PywalA/PywalB, alterna el nombre porque `plasma-apply-colorscheme` no reaplica el activo) desde la paleta, con contraste mínimo 4.5:1, y lo aplica: Dolphin, Ajustes y los popups de Plasma cambian en vivo. Afecta también a la sesión de Plasma (comparten `~/.config/kdeglobals`). Para dejar de usarlo: quitar la llamada a `wal-kde.sh` de `reload-theme.sh` y elegir otro esquema en Ajustes → Colores.
 
@@ -93,7 +93,7 @@ La lista completa está en `hypr/.config/hypr/conf/keybinds.lua` y se ve con `SU
 - **`SUPER + SHIFT + G`**: modo juego (sin animaciones, blur, sombras, redondeo ni huecos). Mientras está activo aparece un mando 󰊴 en la barra; clic para desactivarlo. Los valores están en `hypr/.config/hypr/conf/gamemode.lua`.
 - Steam y sus juegos se abren en el workspace 3; las ventanas auxiliares de Steam (amigos, ajustes…) flotan.
 - *Tearing* activado para juegos en pantalla completa (menos latencia).
-- FreeSync configurado en el monitor externo (solo en pantalla completa), pero con esta APU (AMD Raven) el driver no permite VRR por HDMI: hoy no tiene efecto.
+- Sin FreeSync/VRR: el monitor externo lo anuncia por HDMI, pero con esta APU (AMD Raven) el driver no lo permite, y activarlo apagaba la pantalla un segundo en cada pantalla completa. Está desactivado (`vrr = 0` en `monitors.lua`).
 - Opcional: con Feral GameMode (`gamemode`, `lib32-gamemode`) y `gamemoderun %command%` en las opciones de lanzamiento de Steam, el modo juego podría activarse solo al abrir el juego (no configurado).
 
 ## Respaldo
