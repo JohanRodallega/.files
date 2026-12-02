@@ -7,12 +7,21 @@ options="  Bloquear
   Reiniciar
   Apagar"
 
-chosen=$(echo -e "$options" | rofi -dmenu -i -p "Sesión" -theme-str 'window { width: 300px; }')
+rofi_menu() {
+  rofi -dmenu -i -p "$1" -theme-str 'window { width: 300px; }'
+}
+
+# Lo que cierra las apps abiertas pide confirmación: un clic equivocado no debe apagar
+confirm() {
+  [ "$(printf 'No\nSí' | rofi_menu "¿$1?")" = "Sí" ]
+}
+
+chosen=$(echo -e "$options" | rofi_menu "Sesión")
 
 case "$chosen" in
   *Bloquear) loginctl lock-session ;;
-  *"Cerrar sesión") hyprctl dispatch 'hl.dsp.exit()' ;;
+  *"Cerrar sesión") confirm "Cerrar sesión" && hyprctl dispatch 'hl.dsp.exit()' ;;
   *Suspender) systemctl suspend ;;
-  *Reiniciar) systemctl reboot ;;
-  *Apagar) systemctl poweroff ;;
+  *Reiniciar) confirm "Reiniciar" && systemctl reboot ;;
+  *Apagar) confirm "Apagar" && systemctl poweroff ;;
 esac
