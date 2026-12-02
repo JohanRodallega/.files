@@ -75,6 +75,14 @@ hl.config({
 	layers = {
 		allow_new_top_layers_over_existing_fullscreen = true,
 	},
+
+	render = {
+		-- Sin cambio automático a HDR: el monitor HDMI anuncia HDR y, al poner en pantalla
+		-- completa un video HDR (Brave), Hyprland le mandaba metadatos HDR10. En amdgpu eso
+		-- fuerza un modeset y la pantalla se iba a negro un momento al entrar y al salir.
+		-- Se ve en el kernel: journalctl -k | grep 'HDR SB' (sb[1] = 02 es PQ/HDR, 00 es SDR).
+		cm_auto_hdr = 0,
+	},
 })
 
 -- Curva y animaciones de la config anterior (formato viejo: animation = nombre,on,velocidad,curva[,estilo])
