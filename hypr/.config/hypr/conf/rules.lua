@@ -141,3 +141,12 @@ hl.layer_rule({
 	blur_popups = true,
 	ignore_alpha = 0.3,
 })
+
+-- Menú de salida (wlogout): desenfoca el escritorio detrás del fondo translúcido
+-- y entra con un fundido en vez de deslizarse.
+hl.layer_rule({
+	name = "wlogout-blur",
+	match = { namespace = "^logout_dialog$" },
+	blur = true,
+	animation = "fade",
+})

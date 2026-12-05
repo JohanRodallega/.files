@@ -1,52 +1,52 @@
+/* Colores de pywal: los mismos que usa waybar (background, foreground, color0-15 y @accent).
+   Ruta absoluta: GTK no admite ~ ni $HOME (install.sh la ajusta si el usuario es otro). */
+@import "/home/sebastian/.cache/wal/colors-waybar.css";
+@import "/home/sebastian/.cache/wal/colors-waybar-accent.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    background-image: none;
+    box-shadow: none;
+    transition: all 160ms ease-out;
+}
+
+/* Fondo oscuro translúcido; Hyprland lo desenfoca (regla «wlogout-blur» en rules.lua) */
 window {
-    background-color: rgba(17,17,27,0.75);
+    background-color: alpha(@background, 0.55);
 }
 
 button {
-    background-color: rgba(30,30,46,0.85);
-
-    color: #cdd6f4;
-
-    border-radius: 18px;
-
-    border: 2px solid transparent;
-
-    margin: 12px;
-
+    color: alpha(@foreground, 0.85);
+    font-size: 15px;
+    background-color: alpha(@background, 0.75);
+    border: 1px solid alpha(@foreground, 0.10);
+    border-radius: 24px;
+    margin: 0;
+    /* Más ancho que cualquier texto: así los 5 botones miden lo mismo */
+    min-width: 180px;
+    /* Icono arriba del centro; el texto lo pone wlogout abajo */
     background-repeat: no-repeat;
-    background-position: center;
-    background-size: 28%;
-
-    min-width: 140px;
-    min-height: 140px;
+    background-position: center 40%;
+    background-size: 30%;
 }
 
-button:hover {
-    background-color: rgba(49,50,68,0.95);
-
-    border-color: #cba6f7;
-
-    color: #cba6f7;
+button:hover,
+button:focus {
+    color: @accent;
+    background-color: mix(@background, @accent, 0.14);
+    border-color: alpha(@accent, 0.7);
+    outline: none;
 }
 
-/* ICONOS (rutas relativas a este style.css: wlogout lo carga con gtk_css_provider_load_from_path) */
+/* Iconos: los genera scripts/wlogout.sh en ~/.cache/wal/wlogout con los colores actuales */
+#lock     { background-image: image(url("/home/sebastian/.cache/wal/wlogout/lock.svg")); }
+#logout   { background-image: image(url("/home/sebastian/.cache/wal/wlogout/logout.svg")); }
+#suspend  { background-image: image(url("/home/sebastian/.cache/wal/wlogout/suspend.svg")); }
+#reboot   { background-image: image(url("/home/sebastian/.cache/wal/wlogout/reboot.svg")); }
+#shutdown { background-image: image(url("/home/sebastian/.cache/wal/wlogout/shutdown.svg")); }
 
-#lock {
-    background-image: image(url("icons/lock.png"));
-}
-
-#logout {
-    background-image: image(url("icons/logout.png"));
-}
-
-#shutdown {
-    background-image: image(url("icons/shutdown.png"));
-}
-
-#reboot {
-    background-image: image(url("icons/reboot.png"));
-}
-
-#suspend {
-    background-image: image(url("icons/suspend.png"));
-}
+#lock:hover,     #lock:focus     { background-image: image(url("/home/sebastian/.cache/wal/wlogout/lock-hover.svg")); }
+#logout:hover,   #logout:focus   { background-image: image(url("/home/sebastian/.cache/wal/wlogout/logout-hover.svg")); }
+#suspend:hover,  #suspend:focus  { background-image: image(url("/home/sebastian/.cache/wal/wlogout/suspend-hover.svg")); }
+#reboot:hover,   #reboot:focus   { background-image: image(url("/home/sebastian/.cache/wal/wlogout/reboot-hover.svg")); }
+#shutdown:hover, #shutdown:focus { background-image: image(url("/home/sebastian/.cache/wal/wlogout/shutdown-hover.svg")); }

@@ -195,8 +195,9 @@ fi
 # GTK no admite ~ ni $HOME en @import, y una ruta relativa se resuelve desde la carpeta en la
 # que se ejecuta waybar (no desde style.css), así que la ruta tiene que ser absoluta.
 # El repo trae la de /home/sebastian: si tu usuario es otro, se ajusta aquí.
-# Lo mismo para swayosd (también GTK).
-for css in "$DOTFILES/waybar/.config/waybar/style.css" "$DOTFILES/swayosd/.config/swayosd/style.css"; do
+# Lo mismo para swayosd y wlogout (también GTK).
+for css in "$DOTFILES/waybar/.config/waybar/style.css" "$DOTFILES/swayosd/.config/swayosd/style.css" \
+	"$DOTFILES/wlogout/.config/wlogout/style.css"; do
 	if [[ "$HOME" != "/home/sebastian" ]] && grep -q '/home/sebastian/.cache/wal/' "$css"; then
 		sed -i "s|/home/sebastian/.cache/wal/|$HOME/.cache/wal/|g" "$css"
 		hecho+=("Ruta de colores ajustada a $HOME en ${css#"$DOTFILES"/} (cambio local, no lo subas al repo)")

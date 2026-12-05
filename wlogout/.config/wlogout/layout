@@ -1,29 +1,29 @@
 {
     "label" : "lock",
-    "action" : "hyprlock",
-    "text" : "Lock"
+    "action" : "loginctl lock-session",
+    "text" : "Bloquear"
 }
 
 {
     "label" : "logout",
     "action" : "hyprctl dispatch 'hl.dsp.exit()'",
-    "text" : "Logout"
+    "text" : "Cerrar sesión"
 }
 
 {
     "label" : "suspend",
     "action" : "systemctl suspend",
-    "text" : "Suspend"
+    "text" : "Suspender"
 }
 
 {
     "label" : "reboot",
     "action" : "systemctl reboot",
-    "text" : "Reboot"
+    "text" : "Reiniciar"
 }
 
 {
     "label" : "shutdown",
     "action" : "systemctl poweroff",
-    "text" : "Shutdown"
+    "text" : "Apagar"
 }

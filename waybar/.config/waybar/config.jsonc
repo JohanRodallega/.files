@@ -272,6 +272,6 @@
         // y con el mismo font-size se ve del mismo tamaño
         "format": "󰤆",
         "tooltip": false,
-        "on-click": "wlogout"
+        "on-click": "$HOME/.config/scripts/wlogout.sh"
     }
 }
