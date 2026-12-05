@@ -22,6 +22,8 @@ Al final, si no existe `~/.cache/wal/colors.json`, genera la paleta de pywal con
 
 Para enlazar un solo paquete a mano: `stow -d ~/Dotfiles -t ~ <paquete>`.
 
+Para reinstalar el equipo entero (sistema corrupto, disco nuevo) desde este repo y el disco de respaldo: [RESTAURAR.md](RESTAURAR.md).
+
 ## Paquetes
 
 | Paquete | Enlaza | Contenido |
@@ -114,4 +116,4 @@ mkdir -p /ruta/al/disco/Respaldo && touch /ruta/al/disco/Respaldo/.respaldo-dest
 systemctl --user enable --now respaldo.timer
 ```
 
-Para restaurar tras reinstalar: clona el repo, ejecuta `install.sh` y copia de vuelta lo que necesites con `rsync -a /ruta/al/disco/Respaldo/actual/<carpeta> ~/`.
+Para restaurar tras reinstalar, sigue [RESTAURAR.md](RESTAURAR.md). Para recuperar solo una carpeta: `rsync -a /ruta/al/disco/Respaldo/actual/<carpeta> ~/`.

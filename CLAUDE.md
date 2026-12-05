@@ -45,6 +45,7 @@ Un paquete de Stow por programa (los 13 de `STOW_PACKAGES` en `install.sh`):
 ```
 ~/Dotfiles/
 ├── CLAUDE.md, README.md, install.sh, .gitignore
+├── RESTAURAR.md                # guía para reinstalar desde cero (repo + disco de respaldo)
 ├── .claude/agents/             # equipo: explorer, developer
 ├── hypr/.config/hypr/          # hyprland.lua + conf/*.lua, hyprlock.conf, hypridle.conf
 ├── waybar/.config/waybar/      # config.jsonc, style.css, mediaplayer.py, scripts/ (updates, weather)
