@@ -81,12 +81,14 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, desc = "R
 
 ---- Workspaces ----
 -- Solo 6, fijos por monitor (conf/workspaces.lua): 1-3 en HDMI-A-1, 4-6 en eDP-1.
--- Super+N va al escritorio N (y a su monitor); Super+Shift+N le manda la ventana
+-- Super+N va al escritorio N (y a su monitor); Super+Shift+N le manda la ventana.
+-- Con la laptop sola solo hay 1-3: ws.real() convierte 4-6 en 1-3.
+local ws = require("conf.workspaces")
 for i = 1, 6 do
-	hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }), { desc = "Escritorios: Ir al escritorio " .. i })
+	hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = ws.real(i) }), { desc = "Escritorios: Ir al escritorio " .. i })
 	hl.bind(
 		mod .. " + SHIFT + " .. i,
-		hl.dsp.window.move({ workspace = i }),
+		hl.dsp.window.move({ workspace = ws.real(i) }),
 		{ desc = "Escritorios: Mover la ventana al escritorio " .. i }
 	)
 end
