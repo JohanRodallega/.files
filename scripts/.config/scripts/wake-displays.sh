@@ -10,3 +10,7 @@
 hyprctl dispatch 'hl.dsp.dpms({ action = "off" })' >/dev/null
 sleep 1
 hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' >/dev/null
+
+# Al reencender, XWayland puede perder el monitor primario (Wine/juegos dejan de recibir clics)
+sleep 1
+~/.config/scripts/xwayland-primary.sh

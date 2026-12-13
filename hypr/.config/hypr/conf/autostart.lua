@@ -25,8 +25,15 @@ hl.on("hyprland.start", function()
 	-- Icono de control de ventiladores (nbfc-linux) en la bandeja de Waybar
 	hl.exec_cmd("nbfc-qt-tray")
 
-	-- Monitor primario de XWayland: HDMI-A-1. Sin primario, Wine pone la pantalla completa en
-	-- 0,0 (eDP-1) y encierra el cursor ahí mientras el juego se ve en el escritorio 3 (HDMI):
-	-- los clics no le llegan (pasaba con Marvel Rivals). Reintenta hasta que XWayland esté listo.
-	hl.exec_cmd("sh -c 'for i in $(seq 20); do xrandr --output HDMI-A-1 --primary 2>/dev/null && exit; sleep 0.5; done'")
+	-- Monitor primario de XWayland: HDMI-A-1 (ver el script; sin esto los clics no le
+	-- llegan a juegos de Wine en pantalla completa, como Marvel Rivals)
+	hl.exec_cmd("~/.config/scripts/xwayland-primary.sh")
+end)
+
+-- Al reconectar el monitor XWayland recrea las salidas y pierde el primario: volver a
+-- ponerlo (con espera, para que la salida ya exista). Al despertar lo hace wake-displays.sh.
+hl.on("monitor.added", function()
+	hl.timer(function()
+		hl.dispatch(hl.dsp.exec_cmd("~/.config/scripts/xwayland-primary.sh"))
+	end, { timeout = 1000, type = "oneshot" })
 end)
