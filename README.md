@@ -37,7 +37,7 @@ Para reinstalar el equipo entero (sistema corrupto, disco nuevo) desde este repo
 | `wal` | `~/.config/wal` | Plantillas de pywal |
 | `swaync` | `~/.config/swaync` | Centro de notificaciones |
 | `wlogout` | `~/.config/wlogout` | Menú de salida |
-| `fastfetch` | `~/.config/fastfetch` | Info del sistema |
+| `fastfetch` | `~/.config/fastfetch` | Info del sistema, estilo minimalista, con un sprite como logo (`$(xdg-user-dir PICTURES)/slug-fastfetch.png`, fuera del repo) |
 | `btop` | `~/.config/btop` | Monitor del sistema |
 | `desktop-integration` | archivos sueltos en `~/.config` | Portal de archivos de KDE y flags de Chrome/Brave (KWallet) |
 | `systemd` | archivos sueltos en `~/.config/systemd/user` | `respaldo.service` y `respaldo.timer` (respaldo diario) |
@@ -89,6 +89,7 @@ La lista completa está en `hypr/.config/hypr/conf/keybinds.lua` y se ve con `SU
 `SUPER + W` abre un selector de wallpapers (rofi, carpeta `$(xdg-user-dir PICTURES)/wallpapers`). Al elegir uno, `wallchange.sh` lo pone con `awww`, genera la paleta con pywal (`wal -n`) y `reload-theme.sh` repinta todo: bordes de Hyprland, Waybar, swaync, kitty y los avisos de volumen/brillo de swayosd (antes, `wal-accent.sh` elige el acento de la barra: el color de la paleta con mejor contraste sobre el fondo, mínimo 4.5:1); rofi y hyprlock toman los colores la próxima vez que se abren. Las plantillas están en `wal/.config/wal/templates/`.
 
 - **KDE/Qt**: `scripts/wal-kde.sh` crea un esquema de color de KDE (PywalA/PywalB, alterna el nombre porque `plasma-apply-colorscheme` no reaplica el activo) desde la paleta, con contraste mínimo 4.5:1, y lo aplica: Dolphin, Ajustes y los popups de Plasma cambian en vivo. Afecta también a la sesión de Plasma (comparten `~/.config/kdeglobals`). Para dejar de usarlo: quitar la llamada a `wal-kde.sh` de `reload-theme.sh` y elegir otro esquema en Ajustes → Colores.
+- **fastfetch**: sus colores son los ANSI de kitty, así que ya siguen la paleta sin plantilla. El logo solo se ve en kitty.
 
 ## Juegos
 
